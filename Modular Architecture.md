@@ -1,5 +1,3 @@
-# Modular Architecture #
-
 YesWorkflow adopts a modular structure to enable users and developers to mix and match tools and functionality as desired.  
 
 The YesWorkflow software is envisioned as a set of modules that can be used together or independently.  The primary goal of this modularity is to enable YW users and developers independently to implement alternatives to any module, as needed, to solve problems particular to their research domain.  It will be possible to develop these alternative implementations and extensions  whatever scripting language. 
