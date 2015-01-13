@@ -32,7 +32,7 @@ Note that because YW-Graph operates on the product of YW-Model, executions of th
 
 ### YW-Query ###
 
-Like YW-Graph, the YW-Query module operates on the workflow model produced by YW-Model.  YW-Query additionally takes as input a query about the script the model represents.  Queries can be used to probe the structure of a complex script without having to inspect and interpret graphical representations.  Examples of queries YW-Query will support will include:
+Like YW-Graph, the YW-Query module operates on the workflow model produced by YW-Model.  YW-Query additionally takes as input a query about the script the model represents.  Queries can be used to probe the structure of a complex script without having to inspect and interpret graphical representations.  Examples of queries YW-Query will support include:
 
 
 **Q1.** Given the name of an output of the script, list the inputs to the script that the output depends on (directly or indirectly).
