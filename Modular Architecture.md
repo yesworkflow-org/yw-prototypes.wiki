@@ -48,11 +48,11 @@ Like YW-Graph, the YW-Query module operates on the workflow model produced by YW
 
 Any approach that depends on adding comments to a script incurs a risk that those comments do not accurately reflect the actual function or behavior of the script.  Moreover, comments that originally were correct can become inaccurate when the code they are associated with is changed or refactored.
 
-The YW-Validate module addresses these problems bycomparing assertions made in YesWorkflow comments with the actual script(s).  Initially this analysis may be limited to confirming that data names used in @in and @out comments actually appear in the code bracketed by the comments.  Later, YW-Validation will confirm that continuous data dependency chains exists from each script output all the way back to script inputs (and embedded constants), etc.
+The YW-Validate module addresses these problems bycomparing assertions made in YesWorkflow comments with the actual script(s).  Initially this analysis may be limited to confirming that data names used in `@in` and `@out` comments actually appear in the code bracketed by associated `@begin` and `@end` comments.  Later, YW-Validate will confirm that continuous data dependency chains exist from each script output all the way back to script inputs (and embedded constants), etc.
 
 ### YW-CLI ##
 
 The YW-CLI module invokes one or more of the above YW modules based on the commands and input data provided to it.  For example, given the command *graph* and the path to a script source file, YW-CLI will invoke YW-Extract, YW-Model, and YW-Graph.  
 
-Inputs to YW-CLI may be provided via paths to files or via the standard input stream.  Outputs can similarly be routed to files or to standard output. Consequently, YW modules can be invoked in shell pipelines with standard modules interleaved with non-standard implementations of the modules.
+Inputs to YW-CLI may be provided via paths to files or via the standard input stream.  Outputs can similarly be routed to files or to standard output. Consequently, YW modules can be invoked in shell pipelines with standard modules interleaved with non-standard implementations as needed.
 
