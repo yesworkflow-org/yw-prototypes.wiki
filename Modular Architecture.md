@@ -26,7 +26,7 @@ Channel         | A *channel* is a connection between an `@in` port and an `@out
 
 ### YW-Graph ###
 
-YW-Graph operates on the outputs of YW-Model to produce a dataflow graph.  YW-Graph will provide three different views of the workflow model.  The ***process-centric*** view represents computational steps (programs) as graph nodes (blocks) and channels as directed with edges labeled with matching name or alias on the connected @in and @out ports.  The ***data-centric*** view represents data output by programs as nodes in the graph, with directed edges between labeled with the programs that consume and produce the data at each node.  Finally, the ***combined view***  represents both programs and data as nodes; edges in this graph connect alternating computational-step and data-product nodes. 
+YW-Graph operates on the outputs of YW-Model to produce a dataflow graph.  YW-Graph will provide three different views of the workflow model.  The ***process-centric*** view represents computational steps (programs) as graph nodes (blocks); and channels as directed edges (arrows) labeled with matching name (or alias) on the connected @in and @out ports.  The ***data-centric*** view represents data output by programs as nodes in the graph, with directed edges between them labeled with the programs that consume and produce the data at each node.  Finally, the ***combined view***  represents both programs and data as nodes; edges in this graph connect alternating computational-step and data-product nodes.
 
 Note that because YW-Graph operates on the product of YW-Model, executions of the former do not need access to the original script files.
 
