@@ -48,13 +48,26 @@ The inputs to scripts for processing scientific data often can be viewed either 
 
 Upcoming versions of the YW comment vocabulary will allow data and parameters to be distinguished.  YW-Graph optionally will emphasize arrows, graph nodes, and labels representing data over those representing parameters.
 
-## Stylesheets for graphs
-
 ## Workflow graph queries
+
+The workflow structure of large scripts can be difficult to interpret fully even when represented graphically.  The planned `YW-Query` module will allow this structure to be queried to answer specific questions about the script in workflow terms. 
+
+Example queries include:
+
+1.  List the code blocks in the script along with any description given for each.
+2.  List the code blocks nested (directly or indirectly) within a particular code block.
+3.  List the code blocks that invoke a particular function or external program.
+4.  List the code blocks that contain a particular block (directly or indirectly).
+5.  List the code blocks that receive inputs derived (directly or indirectly) from the outputs of a particular upstream code block.
+6.  List the code blocks affected (directly or indirectly) by a particular parameter value provided to the script.
 
 ## Prospective provenance queries
 
+## Inference of retrospective provenance
+
 ## Validation of comments
+
+## Stylesheets for graphs
 
 
 
