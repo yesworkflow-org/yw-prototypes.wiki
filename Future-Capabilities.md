@@ -52,9 +52,9 @@ Upcoming versions of the YW comment vocabulary will allow data and parameters to
 
 The workflow structure of large scripts can be difficult to interpret fully even when represented graphically.  The planned `YW-Query` module will allow this structure to be queried to answer specific questions about the script in workflow terms. 
 
-Example queries include:
+Example workflow-structure queries include:
 
-1.  List the code blocks in the script along with any description given for each.
+1.  List all of the code blocks defined in the script along with any description given for each.
 2.  List the code blocks nested (directly or indirectly) within a particular code block.
 3.  List the code blocks that invoke a particular function or external program.
 4.  List the code blocks that contain a particular block (directly or indirectly).
@@ -62,6 +62,18 @@ Example queries include:
 6.  List the code blocks affected (directly or indirectly) by a particular parameter value provided to the script.
 
 ## Prospective provenance queries
+
+The future `YW-Query` module additionally will allow scripts marked up with YW comments to be queried from a data-provenance perspective.  Because YesWorkflow analyzes the definition of a workflow (the script plus YW comments) rather than information recorded during a run of the script, the `YW-Query` module will provide 'prospective provenance' (see ideas for supporting [Inference of Retrospective Provenance](#inference-of-retrospective-provenance) below).
+
+Example prospective data provenance queries include:
+
+1. Given the name of an output of the script, list the inputs to the script that the output depends on (directly or indirectly).
+2. List the computational steps (code blocks) involved in deriving a particular output of the script, or of a named intermediate data product.
+3. For a particular computational step reveal where each input to the step comes from: an input to the script, a constant in the script, a value produced by a different step, etc.
+4. Reveal the complete derivation of a particular script output.  That is, list the sequence of code blocks and input and intermediate data products leading to the output.  Results of queries of this kind optionally may be rendered graphically.
+
+
+   
 
 ## Inference of retrospective provenance
 
