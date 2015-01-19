@@ -71,11 +71,14 @@ Example prospective data provenance queries include:
 2. List the computational steps (code blocks) involved in deriving a particular output of the script, or of a named intermediate data product.
 3. For a particular computational step reveal where each input to the step comes from: an input to the script, a constant in the script, a value produced by a different step, etc.
 4. Reveal the complete derivation of a particular script output.  That is, list the sequence of code blocks and input and intermediate data products leading to the output.  Results of queries of this kind optionally may be rendered graphically.
-
-
    
-
 ## Inference of retrospective provenance
+
+As described above, YesWorkflow will allow prospective provenance to be inferred from marked up scripts.  It is conceivable also that combining the information extracted from a marked up script with references to data files corresponding to a run of that script will allow the *retrospective provenance* of those files to be inferred.  In other words, YesWorkflow eventually may be able to support queries of the following kind even in the absence of a run-time data-provenance recorder:
+
+1.  Given a file output by a run of a script, indicate which files input to the script this output file was derived from (or affected by).
+2.  Given an input file to a script, indicate which output files were derived (or affected) by the data contained in that file.
+3.  Indicate which parameter values applied to a run of the script affected which of its output files.
 
 ## Validation of comments
 
