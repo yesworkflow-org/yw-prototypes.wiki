@@ -16,6 +16,12 @@ When support for these intermediate file formats are complete, users and other d
 
 ## Nested code blocks
 
+The YW-Extract and YW-Model modules currently support simple nesting of code blocks.  Any pair of `@begin` and `@end` comment lines can enclose code that contain any number of other code blocks delimited with `@begin` and `@end` comment lines.  The workflow model constructed for such a script reflects such nesting.  In terms of the YW model, a Workflow contains one or more Programs, and any of these Programs can in turn be a Workflows that contain further nested Programs and Workflows.
+
+However, graphing support for nested workflows currently is incomplete.  The process-graph view of a nested workflow renders each level of the workflow as a separate graph.  The data- and combined-graph views do not reveal subworkflows nested within the top-level workflow.  
+
+Upcoming versions of YesWorkflow will be able to render all subworkflows of a workflow.  Additionally, YW-Graph will be able to render a specific, single workflow or subworkflow as desired.
+
 ## Functions and function calls
 
 ## Interactive graphs
