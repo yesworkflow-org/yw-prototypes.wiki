@@ -24,6 +24,10 @@ Upcoming versions of YesWorkflow will be able to render all subworkflows of a wo
 
 ## Functions and function calls
 
+YW-Extract currently expects nested code blocks to be defined in-line.  However, many scripts are structured as functions (or classes) with a top-level script that calls these functions (or class instance methods).  These functions can in turn call other functions.
+
+Upcoming versions of YesWorkflow will allow function declarations to be marked up with YW comments in a manner similar to that of [Javadoc](http://www.oracle.com/technetwork/java/javase/documentation/index-jsp-135444.html "Javadoc"), [DOxygen](http://www.stack.nl/~dimitri/doxygen/ "Doxygen"), or [ROxygen](http://roxygen.org/ "Roxygen").  Calls to these functions also will be annotated with YW markup.  The result will be that YW-Extract and YW-Model will be able to model function calls as nested code blocks.
+
 ## Interactive graphs
 
 ## Live graph view
