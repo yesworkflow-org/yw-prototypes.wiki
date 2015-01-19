@@ -82,8 +82,10 @@ As described above, YesWorkflow will allow prospective provenance to be inferred
 
 ## Validation of comments
 
-## Stylesheets for graphs
+YesWorkflow currently provides minimal validation of the YW comments added to a script.  The future `YW-Validate` module will perform extensive validation of YW comments.  This capability will help guide users adding YW comments to their script.  Perhaps more importantly, automatic validation will help prevent initially correct YW comments from becoming stale (i.e. incorrect) when the underlying script is changed or refactored.
 
+Validity checks that `YW-Validate` will perform include:
 
-
- 
+1. Confirm that data names used in  @in  and  @out  comments actually appear in the code bracketed by associated  @begin  and  @end  comments.
+2. Confirm that the names of functions referred to in YW comments (at function declaration or at function calls) match the names of the functions actually declared or called. 
+2. Confirm that continuous data dependency chains exist from each script output all the way back to script inputs (and embedded constants).
