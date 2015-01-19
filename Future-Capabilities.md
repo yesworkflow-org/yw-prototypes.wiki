@@ -2,7 +2,7 @@ This page describes the limitations of the current YesWorkflow prototype.  It al
 
 ## Multiple script files
 
-The YW-Extract module currently extracts YW comments from a single source file.  Scripts often span multiple source files, and future versions of YesWorkflow will allow multiple files to be analyzed at once.  
+The `YW-Extract` module currently extracts YW comments from a single source file.  Scripts often span multiple source files, and future versions of YesWorkflow will allow multiple files to be analyzed at once.  
 
 Initially this will be supported in a language-independent manner by allowing multiple source files to be listed on the command line (explicitly or via wildcards).  Subsquently support will be added for listing relevant source files in a file and providing this to YesWorkflow.  Finally, language-specific support may be added the future for automatically analyzing files referred to in file, package, or library include/import directives.
 
@@ -10,25 +10,29 @@ Initially this will be supported in a language-independent manner by allowing mu
 
 YesWorkflow aims to be highly modular with the goal of enabling interoperability of standard YW modules with custom modules developed by others.  Key to this modularity is the definition of simple input and output file formats for each module.  Current versions of the software do not define these formats and depend on intermediate results begin passed from one module to the next via data structures in memory.
 
-Upcoming versions of YesWorkflow will define output formats for YW-Extract and YW-Model.  The YW-Extract output file will represent a scripting-language neutral description of the YW comments found in a set of analyzed script files. YW-Model will be able to take the YW-Extract output as input and in turn will be able to save its results as a text description of the analyzed scripts in terms of the YW workflow model. YW-Graph and YW-Query will take as input the output of YW-Model.
+Upcoming versions of YesWorkflow will define output formats for `YW-Extract` and `YW-Model`.  The `YW-Extract` output file will represent a scripting-language neutral description of the YW comments found in a set of analyzed script files. `YW-Model` will be able to take the `YW-Extract` output as input and in turn will be able to save its results as a text description of the analyzed scripts in terms of the YW workflow model. `YW-Graph` and `YW-Query` will take as input the output of YW-Model.
 
-When support for these intermediate file formats are complete, users and other development teams will be able write alternative YW modules for graphing, querying, and analyzing YW comments and YW models of scripts.  They will also be able to develop tools that extract YW-compatible workflow structure from scripts and workflows not marked up with YW comments, and to apply YW graphing and querying capabilities to such scripts and workflows.  For example, the [Kurator](https://opensource.ncsa.illinois.edu/confluence/display/KURATOR/Kurator+Project+Home "Kurator") team plans to use the YW-Graph and YW-Query tools to graphically render workflows defined using the [Kurator-Akka](https://opensource.ncsa.illinois.edu/jira/secure/RapidBoard.jspa?rapidView=16&view=planning&versions=visible "Kurator-Akka") workflow system and to query the prospective provenance of products of these workflows.
+When support for these intermediate file formats are complete, users and other development teams will be able write alternative YW modules for graphing, querying, and analyzing YW comments and YW models of scripts.  They will also be able to develop tools that extract YW-compatible workflow structure from scripts and workflows not marked up with YW comments, and to apply YW graphing and querying capabilities to such scripts and workflows.  For example, the [Kurator](https://opensource.ncsa.illinois.edu/confluence/display/KURATOR/Kurator+Project+Home "Kurator") team plans to use the `YW-Graph` and `YW-Query` tools to graphically render workflows defined using the [Kurator-Akka](https://opensource.ncsa.illinois.edu/jira/secure/RapidBoard.jspa?rapidView=16&view=planning&versions=visible "Kurator-Akka") workflow system and to query the prospective provenance of products of these workflows.
 
 ## Nested code blocks
 
-The YW-Extract and YW-Model modules currently support simple nesting of code blocks.  Any pair of `@begin` and `@end` comment lines can enclose code that contain any number of other code blocks delimited with `@begin` and `@end` comment lines.  The workflow model constructed for such a script reflects such nesting.  In terms of the YW model, a Workflow contains one or more Programs, and any of these Programs can in turn be a Workflows that contain further nested Programs and Workflows.
+The `YW-Extract` and `YW-Model` modules currently support simple nesting of code blocks.  Any pair of `@begin` and `@end` comment lines can enclose code that contain any number of other code blocks delimited with `@begin` and `@end` comment lines.  The workflow model constructed for such a script reflects such nesting.  In terms of the YW model, a Workflow contains one or more Programs, and any of these Programs can in turn be a Workflows that contain further nested Programs and Workflows.
 
 However, graphing support for nested workflows currently is incomplete.  The process-graph view of a nested workflow renders each level of the workflow as a separate graph.  The data- and combined-graph views do not reveal subworkflows nested within the top-level workflow.  
 
-Upcoming versions of YesWorkflow will be able to render all subworkflows of a workflow.  Additionally, YW-Graph will be able to render a specific, single workflow or subworkflow as desired.
+Upcoming versions of YesWorkflow will be able to render all subworkflows of a workflow.  Additionally, `YW-Graph` will be able to render a specific, single workflow or subworkflow as desired.
 
 ## Functions and function calls
 
-YW-Extract currently expects nested code blocks to be defined in-line.  However, many scripts are structured as functions (or classes) with a top-level script that calls these functions (or class instance methods).  These functions can in turn call other functions.
+`YW-Extract` currently expects nested code blocks to be defined in-line.  However, many scripts are structured as functions (or classes) with a top-level script that calls these functions (or methods on objects).  These functions can in turn call other functions.
 
-Upcoming versions of YesWorkflow will allow function declarations to be marked up with YW comments in a manner similar to that of [Javadoc](http://www.oracle.com/technetwork/java/javase/documentation/index-jsp-135444.html "Javadoc"), [DOxygen](http://www.stack.nl/~dimitri/doxygen/ "Doxygen"), or [ROxygen](http://roxygen.org/ "Roxygen").  Calls to these functions also will be annotated with YW markup.  The result will be that YW-Extract and YW-Model will be able to model function calls as nested code blocks.
+Upcoming versions of YesWorkflow will allow function declarations to be marked up with YW comments in a manner similar to that of [Javadoc](http://www.oracle.com/technetwork/java/javase/documentation/index-jsp-135444.html "Javadoc"), [DOxygen](http://www.stack.nl/~dimitri/doxygen/ "Doxygen"), or [ROxygen](http://roxygen.org/ "Roxygen").  Calls to these functions also will be annotated with YW markup.  The result will be that `YW-Extract` and `YW-Model` will be able to represent function calls as nested code blocks.
 
 ## Interactive graphs
+
+`YW-Graph` currently produces static graphical views (in Graphviz [DOT](http://www.graphviz.org/content/dot-language "DOT") format).  The resulting graphs can be large and complex.  The data view can be particularly difficult to interpret due to many crossing arrows.  
+
+An interactive viewer for YW graphical output will make these graphs easier to explore and interpret.  For example, clicking on a data item in the combined or data views optionally will highlight the (prospective) direct and indirect data dependencies for that data item (the data from which it will be derived when the script is run).  Features for expanding and collapsing nested subworkflows also will facilitate exploration of these graphs.
 
 ## Live graph view
 
