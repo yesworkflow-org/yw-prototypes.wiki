@@ -1,4 +1,4 @@
-YesWorkflow is jointly envisioned and developed by the following individuals and organizations as part of a number of funded projects.  Copyright is held by the institutions funding the contributors.
+YesWorkflow is jointly envisioned and developed by the following individuals and organizations as part of a number of funded projects.  Copyright is held by the contributors' institutions.  See Copyright and License.
 
 # Individuals
 
