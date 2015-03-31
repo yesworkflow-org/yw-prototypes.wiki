@@ -1,4 +1,4 @@
-This page describes the limitations of the current YesWorkflow prototype.  It also describes envisioned features for future versions of the software.
+This page describes the limitations of the current YesWorkflow prototype.  It also describes planned features for future versions of the software.
 
 ## Distinguished data and parameters
 
@@ -6,19 +6,15 @@ The inputs to scripts for processing scientific data often can be viewed either 
 
 The current YW comment vocabulary allows data and parameters to be distinguished by using `@in` comments for data and `@param` comments for parameters. Upcoming versions of YW-Graph optionally will emphasize arrows, graph nodes, and labels representing data over those representing parameters.
 
+## Revealing file I/O
+
+YW annotation capabilities will be provided for indicating that @in and @out keywords refer to a file that is read, written, or updated by the script.  This will allow other tools to determine what files will be read or written by the script when it is run.  Providing the literal file name as part of the annotation will be allowed but not required because file names often are provided via command-line parameters or script configuration files.
+
 ## Multiple script files
 
 The `YW-Extract` module currently extracts YW comments from a single source file.  Scripts often span multiple source files, and future versions of YesWorkflow will allow multiple files to be analyzed at once.  
 
 Initially this will be supported in a language-independent manner by allowing multiple source files to be listed on the command line (explicitly or via wildcards).  Subsequently support will be added for listing relevant source files in a file and providing this to YesWorkflow.  Finally, language-specific support may be added the future for automatically analyzing files referred to in file, package, or library include/import directives.
-
-## Intermediate file formats
-
-YesWorkflow aims to be highly modular with the goal of enabling interoperability of standard YW modules with custom modules developed by others.  Key to this modularity is the definition of simple input and output file formats for each module.  Current versions of the software do not define these formats and depend on intermediate results begin passed from one module to the next via data structures in memory.
-
-Upcoming versions of YesWorkflow will define output formats for `YW-Extract` and `YW-Model`.  The `YW-Extract` output file will represent a scripting-language neutral description of the YW comments found in a set of analyzed script files. `YW-Model` will be able to take the `YW-Extract` output as input and in turn will be able to save its results as a text description of the analyzed scripts in terms of the YW workflow model. `YW-Graph` and `YW-Query` will take as input the output of `YW-Model`.
-
-When support for these intermediate file formats are complete, users and other development teams will be able write alternative YW modules for graphing, querying, and analyzing YW comments and YW models of scripts.  They will also be able to develop tools that extract YW-compatible workflow structure from scripts and workflows not marked up with YW comments, and to apply YW graphing and querying capabilities to such scripts and workflows.  For example, the [Kurator](https://opensource.ncsa.illinois.edu/confluence/display/KURATOR/Kurator+Project+Home "Kurator") team plans to use the `YW-Graph` and `YW-Query` tools to graphically render workflows defined using the [Kurator-Akka](https://opensource.ncsa.illinois.edu/jira/secure/RapidBoard.jspa?rapidView=16&view=planning&versions=visible "Kurator-Akka") workflow system and to query the prospective provenance of products of these workflows.
 
 ## Nested code blocks
 
@@ -39,6 +35,14 @@ Upcoming versions of YesWorkflow will allow function declarations to be marked u
 YW currently reads input source files and outputs the results of the processing it performs.  Future versions of YW optionally will capture and package in a single archive file the source code it analyzes.  This will allow users to take a snapshot of their scripts whenever they use YW, and will allow YW models and results to refer to lines in the original scripts without fear of the original scripts disappearing or changing after YW is run. It also will allow the YW comments to be analyzed again, perhaps differently, in the future on the exact same scripts. 
 
 The captured scripts will be packaged in a single file along with any YW modeling and analysis results (e.g., the workflow model of the script).  YW will provide tools for querying this package file to retrieve all of the original source files, individual source files, or snippets of code representing the YW-annotated code blocks found in the source files.  This will allow UIs for interactively exploring the YW graphs easily to display the code for any block.
+
+## Intermediate file formats
+
+YesWorkflow aims to be highly modular with the goal of enabling interoperability of standard YW modules with custom modules developed by others.  Key to this modularity is the definition of simple input and output file formats for each module.  Current versions of the software do not define these formats and depend on intermediate results begin passed from one module to the next via data structures in memory.
+
+Upcoming versions of YesWorkflow will define output formats for `YW-Extract` and `YW-Model`.  The `YW-Extract` output file will represent a scripting-language neutral description of the YW comments found in a set of analyzed script files. `YW-Model` will be able to take the `YW-Extract` output as input and in turn will be able to save its results as a text description of the analyzed scripts in terms of the YW workflow model. `YW-Graph` and `YW-Query` will take as input the output of `YW-Model`.
+
+When support for these intermediate file formats are complete, users and other development teams will be able write alternative YW modules for graphing, querying, and analyzing YW comments and YW models of scripts.  They will also be able to develop tools that extract YW-compatible workflow structure from scripts and workflows not marked up with YW comments, and to apply YW graphing and querying capabilities to such scripts and workflows.  For example, the [Kurator](https://opensource.ncsa.illinois.edu/confluence/display/KURATOR/Kurator+Project+Home "Kurator") team plans to use the `YW-Graph` and `YW-Query` tools to graphically render workflows defined using the [Kurator-Akka](https://opensource.ncsa.illinois.edu/jira/secure/RapidBoard.jspa?rapidView=16&view=planning&versions=visible "Kurator-Akka") workflow system and to query the prospective provenance of products of these workflows.
 
 ## Interactive graphs
 
