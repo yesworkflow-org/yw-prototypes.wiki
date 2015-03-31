@@ -38,15 +38,11 @@ An interactive viewer for YW graphical output will make these graphs easier to e
 
 The primary function of YesWorkflow is to reveal workflow-like structure in existing scripts. YesWorkflow also can be used as a design tool when developing new scripts (or even before a script is written). Future versions of YesWorkflow will better support such applications by providing live-update features to the interactive graph capabilities described above.  Given a set of script files, the live-graph feature will monitor these files for changes and update the chosen graphical view automatically. Users of this feature will continue to be able use their favorite text editor or IDE for developing their scripts.
 
-## Flexible comment layouts
-
-`YW-Extract` currently expects each YW comment to occur on a single line of the script and to occupy that entire line.  Upcoming version of YW-Extract will allow multiple YW comments to be placed on a single line.  YW comments also will be allowed within or at the end of code lines (e.g. an `@in` comment on the line with the first usage of an input variable). Context-dependent abbreviations of YW comment tags and structures will further reduce wordiness of YW comments.
-
 ## Distinguished data and parameters
 
-The inputs to scripts for processing scientific data often can be viewed either as data (the data to be processed by the scripts) or as parameters (values that control how that data is processed).  YesWorkflow currently does not distinguish between data and parameters.  As a result, it can be difficult to discern the more important dataflows in graphical output from the (less important) application of parameter settings.
+The inputs to scripts for processing scientific data often can be viewed either as data (the data to be processed by the scripts) or as parameters (values that control how that data is processed).  YesWorkflow graphs do not distinguish between data and parameters.  As a result, it can be difficult to discern the more important dataflows in graphical output from the (less important) application of parameter settings.
 
-Upcoming versions of the YW comment vocabulary will allow data and parameters to be distinguished.  YW-Graph optionally will emphasize arrows, graph nodes, and labels representing data over those representing parameters.
+The current YW comment vocabulary allows data and parameters to be distinguished by using `@in` comments for data and `@param` comments for parameters. Upcoming versions of YW-Graph optionally will emphasize arrows, graph nodes, and labels representing data over those representing parameters.
 
 ## Workflow graph queries
 
