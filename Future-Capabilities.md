@@ -67,6 +67,12 @@ Example workflow-structure queries include:
 5.  List the code blocks that receive inputs derived (directly or indirectly) from the outputs of a particular upstream code block.
 6.  List the code blocks affected (directly or indirectly) by a particular parameter value provided to the script.
 
+## Declarations of data models
+
+YW annotations currently focus on revealing the data flows otherwise implicit in scripts.  YW annotations will be provided for describing the data model(s) employed by the the script.  Once a data model is declared, it will be possible to state that data flowing through an `@in` or `@out` is of a type represented by an element of the data model.  Data models initially will be relatively simple but eventually may include primitive type declarations, tuples, records, multidimensional arrays, nested collections, and object inheritance hierarchies, in addition to an overall ER description of each model.  The declared data model may be simpler or more detailed than what could be inferred from the data types used in the script.
+
+YW graphs will reflect the declared data model and allow, for example, the channel for a record or tuple to be represented either as a single edge or multiple edges in the process view (or a single box or multiple boxes in the data view).
+
 ## Prospective provenance queries
 
 The future `YW-Query` module additionally will allow scripts marked up with YW comments to be queried from a data-provenance perspective.  Because YesWorkflow analyzes the definition of a workflow (the script plus YW comments) rather than information recorded during a run of the script, the `YW-Query` module will provide 'prospective provenance' (see ideas for supporting [Inference of Retrospective Provenance](#inference-of-retrospective-provenance) below).
