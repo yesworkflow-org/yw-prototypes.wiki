@@ -1,5 +1,11 @@
 This page describes the limitations of the current YesWorkflow prototype.  It also describes envisioned features for future versions of the software.
 
+## Distinguished data and parameters
+
+The inputs to scripts for processing scientific data often can be viewed either as data (the data to be processed by the scripts) or as parameters (values that control how that data is processed).  YesWorkflow graphs do not distinguish between data and parameters.  As a result, it can be difficult to discern the more important dataflows in graphical output from the (less important) application of parameter settings.
+
+The current YW comment vocabulary allows data and parameters to be distinguished by using `@in` comments for data and `@param` comments for parameters. Upcoming versions of YW-Graph optionally will emphasize arrows, graph nodes, and labels representing data over those representing parameters.
+
 ## Multiple script files
 
 The `YW-Extract` module currently extracts YW comments from a single source file.  Scripts often span multiple source files, and future versions of YesWorkflow will allow multiple files to be analyzed at once.  
@@ -28,6 +34,10 @@ Upcoming versions of YesWorkflow will be able to render all subworkflows of a wo
 
 Upcoming versions of YesWorkflow will allow function declarations to be marked up with YW comments in a manner similar to that of [Javadoc](http://www.oracle.com/technetwork/java/javase/documentation/index-jsp-135444.html "Javadoc"), [DOxygen](http://www.stack.nl/~dimitri/doxygen/ "Doxygen"), or [ROxygen](http://roxygen.org/ "Roxygen").  Calls to these functions also will be annotated with YW markup.  The result will be that `YW-Extract` and `YW-Model` will be able to represent function calls as nested code blocks.
 
+## Packaging of input source scripts
+
+YW currently reads input source files and outputs the results of the processing it performs.  Future versions of YW optionally will capture and package in a single archive file the source code it analyzes.  This will allow users to take a snapshot of their scripts whenever they use YW, and will allow YW models and results to refer to lines in the original scripts without fear of the original scripts disappearing or changing after YW is run. It also will allow the YW comments to be analyzed again, perhaps differently, in the future on the exact same scripts. The captured scripts will be packaged in a single file along with any YW modeling and analysis results (e.g., the workflow model of the script).  YW will provide tools for querying this package file to retrieve all of the original source files, individual source files, or snippets of code representing the YW-annotated code blocks found in the source files.  This will allow UIs for interactively exploring the YW graphs easily to display the code for any block.
+
 ## Interactive graphs
 
 `YW-Graph` currently produces static graphical views (in Graphviz [DOT](http://www.graphviz.org/content/dot-language "DOT") format).  The resulting graphs can be large and complex.  The data view can be particularly difficult to interpret due to many crossing arrows.  
@@ -37,12 +47,6 @@ An interactive viewer for YW graphical output will make these graphs easier to e
 ## Live graph view
 
 The primary function of YesWorkflow is to reveal workflow-like structure in existing scripts. YesWorkflow also can be used as a design tool when developing new scripts (or even before a script is written). Future versions of YesWorkflow will better support such applications by providing live-update features to the interactive graph capabilities described above.  Given a set of script files, the live-graph feature will monitor these files for changes and update the chosen graphical view automatically. Users of this feature will continue to be able use their favorite text editor or IDE for developing their scripts.
-
-## Distinguished data and parameters
-
-The inputs to scripts for processing scientific data often can be viewed either as data (the data to be processed by the scripts) or as parameters (values that control how that data is processed).  YesWorkflow graphs do not distinguish between data and parameters.  As a result, it can be difficult to discern the more important dataflows in graphical output from the (less important) application of parameter settings.
-
-The current YW comment vocabulary allows data and parameters to be distinguished by using `@in` comments for data and `@param` comments for parameters. Upcoming versions of YW-Graph optionally will emphasize arrows, graph nodes, and labels representing data over those representing parameters.
 
 ## Workflow graph queries
 
