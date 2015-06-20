@@ -4,6 +4,7 @@ YesWorkflow is jointly envisioned and developed by the following individuals and
 
 * Mark Bieda (University of Calgary)
 * [R. Kyle Bocinsky](https://github.com/bocinsky) (WSU, SKOPE)
+* [Shawn Bowers](http://www.cs.gonzaga.edu/~bowers/) (Gonzaga University)
 * [Yang Cao](https://github.com/sycao5) (UIUC, DataONE)
 * [Saumen Dey](https://github.com/scdey) (UCD)
 * [Timothy McPhillips](https://github.com/tmcphillips) (UIUC, Kurator)
