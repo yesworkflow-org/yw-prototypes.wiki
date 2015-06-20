@@ -22,6 +22,7 @@ YesWorkflow is jointly envisioned and developed by the following individuals and
 * [SKOPE](http://www.envirecon.org)
 
 # Institutions
+* Gonzaga University
 * National Center for Advanced Supercomputing Applications (NCSA)
 * National Center for Ecological Analysis and Synthesis (NCEAS)
 * Northern Arizona University (NAU)
