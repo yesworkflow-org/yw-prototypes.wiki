@@ -1,21 +1,5 @@
 This page describes the limitations of the current YesWorkflow prototype.  It also describes planned features for future versions of the software.
 
-## Distinguished data and parameters
-
-The inputs to scripts for processing scientific data often can be viewed either as data (the data to be processed by the scripts) or as parameters (values that control how that data is processed).  YesWorkflow graphs do not distinguish between data and parameters.  As a result, it can be difficult to discern the more important dataflows in graphical output from the (less important) application of parameter settings.
-
-The current YW comment vocabulary allows data and parameters to be distinguished by using `@in` comments for data and `@param` comments for parameters. Upcoming versions of YW-Graph optionally will emphasize arrows, graph nodes, and labels representing data over those representing parameters.
-
-## Revealing file I/O
-
-YW annotation capabilities will be provided for indicating that @in and @out keywords refer to a file that is read, written, or updated by the script.  This will allow other tools to determine what files will be read or written by the script when it is run.  Providing the literal file name as part of the annotation will be allowed but not required because file names often are provided via command-line parameters or script configuration files.
-
-## Multiple script files
-
-The `YW-Extract` module currently extracts YW comments from a single source file.  Scripts often span multiple source files, and future versions of YesWorkflow will allow multiple files to be analyzed at once.  
-
-Initially this will be supported in a language-independent manner by allowing multiple source files to be listed on the command line (explicitly or via wildcards).  Subsequently support will be added for listing relevant source files in a file and providing this to YesWorkflow.  Finally, language-specific support may be added the future for automatically analyzing files referred to in file, package, or library include/import directives.
-
 ## Nested code blocks
 
 The `YW-Extract` and `YW-Model` modules currently support simple nesting of code blocks.  Any pair of `@begin` and `@end` comment lines can enclose code that contain any number of other code blocks delimited with `@begin` and `@end` comment lines.  The workflow model constructed for such a script reflects such nesting.  In terms of the YW model, a Workflow contains one or more Programs, and any of these Programs can in turn be a Workflows that contain further nested Programs and Workflows.
@@ -83,14 +67,6 @@ Example prospective data provenance queries include:
 2. List the computational steps (code blocks) involved in deriving a particular output of the script, or of a named intermediate data product.
 3. For a particular computational step reveal where each input to the step comes from: an input to the script, a constant in the script, a value produced by a different step, etc.
 4. Reveal the complete derivation of a particular script output.  That is, list the sequence of code blocks and input and intermediate data products leading to the output.  Results of queries of this kind optionally may be rendered graphically.
-   
-## Inference of retrospective provenance
-
-As described above, YesWorkflow will allow prospective provenance to be inferred from marked up scripts.  It is conceivable also that combining the information extracted from a marked up script with references to data files corresponding to a run of that script will allow the *retrospective provenance* of those files to be inferred.  In other words, YesWorkflow eventually may be able to support queries of the following kind even in the absence of a run-time data-provenance recorder:
-
-1.  Given a file output by a run of a script, indicate which files input to the script this output file was derived from (or affected by).
-2.  Given an input file to a script, indicate which output files were derived (or affected) by the data contained in that file.
-3.  Indicate which parameter values applied to a run of the script affected which of its output files.
 
 ## Validation of comments
 
