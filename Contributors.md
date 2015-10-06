@@ -7,7 +7,7 @@ YesWorkflow is jointly envisioned and developed by the following individuals and
 * [Shawn Bowers](http://www.cs.gonzaga.edu/~bowers/) (Gonzaga University)
 * [Yang Cao](https://github.com/sycao5) (UIUC, DataONE)
 * [Saumen Dey](https://github.com/scdey) (UCD)
-* [Timothy McPhillips](https://github.com/tmcphillips) (UIUC, Kurator)
+* [Timothy McPhillips](https://github.com/tmcphillips) (UIUC, Kurator, SKOPE)
 * Paolo Missier (University of Newcastle, UK)
 * [Christopher Jones](https://github.com/csjx) (NCEAS, DataONE)
 * [Tyler Kolisnik](https://github.com/tkolisnik) (University of Calgary)
