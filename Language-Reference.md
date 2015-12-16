@@ -1,6 +1,6 @@
 ```
-yw              : (EOL)* (codeBlock)+ ;
-codeBlock       : begin (EOL)* (codeBlock | blockAnnotation)* end (EOL)* ;
+yw              : (codeBlock)+ ;
+codeBlock       : (EOL)* begin (EOL)* (codeBlock | blockAnnotation)* end (EOL)* ;
 blockAnnotation : (blockInput | blockOutput | call) (EOL)* ;
 blockInput      : (in | param) (portQualifier)* ;
 blockOutput     : (out | return)  (portQualifier)* ;
