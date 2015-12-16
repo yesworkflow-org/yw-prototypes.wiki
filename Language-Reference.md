@@ -1,8 +1,7 @@
 ```
-ywmodel      : (codeBlock)+ ;
-codeBlock    : begin (blockElement)* end ;
-blockElement : blockAnnotation | codeBlock;
-blockAnnotation : blockInput | blockOutput | call ;
+ywmodel         : (EOL)* (codeBlock)+ ;
+codeBlock       : begin (EOL)* (codeBlock | blockAnnotation)* end (EOL)* ;
+blockAnnotation : (blockInput | blockOutput | call) (EOL)* ;
 blockInput      : (in | param) (portQualifier)* ;
 blockOutput     : (out | return)  (portQualifier)* ;
 portQualifier   : as | uri ;
@@ -38,5 +37,6 @@ fileKeyword   : '@file' ;
 // lexer rules
 ID            : [a-zA-Z0-9\_]+ ;
 PATH_TEMPLATE : (~(WS))+ ;
+EOL           : [\r\n] ;
 WS            : [ \t]+ -> skip
 ```
