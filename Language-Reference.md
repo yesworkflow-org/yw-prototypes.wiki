@@ -1,30 +1,42 @@
 ```
-script       : (codeBlock)+ ;
+ywmodel      : (codeBlock)+ ;
 codeBlock    : begin (blockElement)* end ;
-begin        : beginKeyword blockName ;
-blockName    : ID ;
 blockElement : blockAnnotation | codeBlock;
-end          : endKeyword blockName ;
+blockAnnotation : blockInput | blockOutput | call ;
+blockInput      : (in | param) (portQualifier)* ;
+blockOutput     : (out | return)  (portQualifier)* ;
+portQualifier   : as | uri ;
 
-blockAnnotation : blockInput | blockOutput ;
-blockInput      : (in | param) (alias)? ;
-blockOutput     : (out | return)  (alias)? ;
-in              : inKeyword | variableName ;
-out             : outKeyword | variableName ;
-param           : paramKeyword | variableName ;
-return          : returnKeyword | variableName ; 
-alias           : asKeyword aliasName;
+// atomic YW annotations
+begin           : beginKeyword blockName ;
+end             : endKeyword blockName ;
+in              : inKeyword variableName ;
+out             : outKeyword variableName ;
+param           : paramKeyword variableName ;
+return          : returnKeyword variableName ; 
+as              : asKeyword alias ;
+uri             : uriKeyword uriTemplate ;
+file            : fileKeyword PATH_TEMPLATE ;
+call            : callKeyword blockName ;
+
+blockName       : ID ;
 variableName    : ID ;
-aliasName       : ID ;
-
+alias           : ID ;
+uriTemplate     : ((scheme) ':')? PATH_TEMPLATE ;
+scheme          : 'file' | 'http' ; 
 
 asKeyword     : '@as' ;
 beginKeyword  : '@begin' ;
+callKeyword   : '@call' ;
 endKeyword    : '@end' ; 
 inKeyword     : '@in' ;
 paramKeyword  : '@param' ;
 returnKeyword : '@return' ;
+uriKeyword    : '@uri' ;
+fileKeyword   : '@file' ;
 
 // lexer rules
-ID : [a-zA-Z0-9\_]+ ;
+ID            : [a-zA-Z0-9\_]+ ;
+PATH_TEMPLATE : (~(WS))+ ;
+WS            : [ \t]+ -> skip
 ```
