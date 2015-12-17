@@ -2,12 +2,12 @@
 grammar YW ;
 
 // YW annotation compositions
-yw              : (codeBlock)+ ;
+script          : (codeBlock)+ ;
 codeBlock       : (EOL)* begin (EOL)* (codeBlock | blockAnnotation)* end (EOL)* ;
 blockAnnotation : (inputPort | outputPort | call) (EOL)* ;
-inputPort       : (in | param) (portAnnotation)* ;
-outputPort      : (out | ret)  (portAnnotation)* ;
-portAnnotation  : as | uri ;
+inputPort       : (in | param) (EOL)* (portAnnotation)* ;
+outputPort      : (out | ret) (EOL)* (portAnnotation)* ;
+portAnnotation  : (as | uri) (EOL)*;
 
 // YW annotation primitives
 as              : asKeyword alias ;
