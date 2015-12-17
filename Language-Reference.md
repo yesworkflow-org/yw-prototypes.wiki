@@ -1,12 +1,11 @@
-```
 grammar YW ;
 
 yw              : (codeBlock)+ ;
 codeBlock       : (EOL)* begin (EOL)* (codeBlock | blockAnnotation)* end (EOL)* ;
-blockAnnotation : (blockInput | blockOutput | call) (EOL)* ;
-blockInput      : (in | param) (portQualifier)* ;
-blockOutput     : (out | ret)  (portQualifier)* ;
-portQualifier   : as | uri ;
+blockAnnotation : (inputPort | outputPort | call) (EOL)* ;
+inputPort       : (in | param) (portAnnotation)* ;
+outputPort      : (out | ret)  (portAnnotation)* ;
+portAnnotation  : as | uri ;
 
 begin           : beginKeyword blockName ;
 end             : endKeyword blockName ;
@@ -40,5 +39,4 @@ fileKeyword     : '@file' ;
 ID              : [a-zA-Z0-9\_]+ ;
 PATH_TEMPLATE   : ID ;
 EOL             : [\r\n] ;
-WS              : [ \t]+ -> skip ;
-```
+WS              : [ \t]+ -> skip ; 
