@@ -1,28 +1,26 @@
 ```
-yw              : (codeBlock)+ ;
-codeBlock       : (EOL)* begin (EOL)* (codeBlock | blockAnnotation)* end (EOL)* ;
-blockAnnotation : (blockInput | blockOutput | call) (EOL)* ;
-blockInput      : (in | param) (portQualifier)* ;
-blockOutput     : (out | return)  (portQualifier)* ;
+
+// YW annotation compositions
+yw              : (programBlock)+ ;
+programBlock    : (LINE_END)* begin (LINE_END)* (programBlock | blockAnnotation)* end (LINE_END)* ;
+blockAnnotation : (inputPort | outputPort | call) (LINE_END)* ;
+inputPort       : (in | param) (portQualifier)* ;
+outputPort      : (out | return)  (portQualifier)* ;
 portQualifier   : as | uri ;
 
+// YW annotation primitives
+as              : asKeyword alias ;
 begin           : beginKeyword blockName ;
+call            : callKeyword blockName ;
 end             : endKeyword blockName ;
+file            : fileKeyword PATH_TEMPLATE ;
 in              : inKeyword variableName ;
 out             : outKeyword variableName ;
 param           : paramKeyword variableName ;
 return          : returnKeyword variableName ; 
-as              : asKeyword alias ;
 uri             : uriKeyword uriTemplate ;
-file            : fileKeyword PATH_TEMPLATE ;
-call            : callKeyword blockName ;
 
-blockName       : ID ;
-variableName    : ID ;
-alias           : ID ;
-uriTemplate     : ((scheme) ':')? PATH_TEMPLATE ;
-scheme          : 'file' | 'http' ; 
-
+// YW keywords
 asKeyword       : '@as' ;
 beginKeyword    : '@begin' ;
 callKeyword     : '@call' ;
@@ -33,9 +31,16 @@ returnKeyword   : '@return' ;
 uriKeyword      : '@uri' ;
 fileKeyword     : '@file' ;
 
+// YW annotation arguments
+alias           : ID ;
+blockName       : ID ;
+scheme          : 'file' | 'http' ; 
+uriTemplate     : ((scheme) ':')? PATH_TEMPLATE ;
+variableName    : ID ;
+
 // lexer rules
 ID              : [a-zA-Z0-9\_]+ ;
 PATH_TEMPLATE   : (~(WS))+ ;
-EOL             : [\r\n] ;
+LINE_END        : [\r\n] ;
 WS              : [ \t]+ -> skip ;
 ```
