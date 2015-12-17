@@ -1,12 +1,11 @@
 ```
-
 // YW annotation compositions
 yw              : (programBlock)+ ;
 programBlock    : (LINE_END)* begin (LINE_END)* (programBlock | blockAnnotation)* end (LINE_END)* ;
 blockAnnotation : (inputPort | outputPort | call) (LINE_END)* ;
-inputPort       : (in | param) (portQualifier)* ;
-outputPort      : (out | return)  (portQualifier)* ;
-portQualifier   : as | uri ;
+inputPort       : (in | param) (portAnnotation)* ;
+outputPort      : (out | return)  (portAnnotation)* ;
+portAnnotation  : as | uri ;
 
 // YW annotation primitives
 as              : asKeyword alias ;
